@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#170f0d" />
+    <title>Chappe — A distância em movimento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20260822" />
+  </head>
+  <body>
+    <main class="deck" id="deck" aria-live="polite">
+      <header class="deck-header">
+        <a class="wordmark" href="#inicio" aria-label="Voltar ao início">CHAPPE <span>·</span> 1794</a>
+        <div class="chapter" id="chapter-label">Prólogo</div>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+          <span class="sound-mark" aria-hidden="true">◌</span> Som: desativado
+        </button>
+      </header>
+
+      <section class="slides" aria-label="Apresentação sobre o telégrafo de Chappe">
+        <article class="slide active hero-slide" id="inicio" data-chapter="Prólogo" aria-label="Capa">
+          <div class="hero-art" aria-hidden="true"></div>
+          <div class="grain" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <p class="eyebrow reveal">França · 1794 · Comunicação óptica</p>
+            <h1 class="display reveal reveal-delay-1">A distância<br /><em>em movimento.</em></h1>
+            <div class="hero-bottom reveal reveal-delay-2">
+              <p>Antes de fios e ondas, uma mensagem atravessava a França por meio de uma linguagem desenhada no céu.</p>
+              <span class="scroll-cue">Avance <i>↓</i></span>
+            </div>
+          </div>
+          <p class="hero-index">01 <span>/</span> 06</p>
+        </article>
+
+        <article class="slide question-slide" data-chapter="O problema" aria-label="O problema da distância">
+          <div class="content-wrap split-layout">
+            <div class="title-column">
+              <p class="eyebrow">I. O problema</p>
+              <h2 class="display">Quando uma notícia precisava correr mais rápido que um cavalo.</h2>
+            </div>
+            <div class="story-column">
+              <figure class="portrait-card archive-figure">
+                <img src="assets/claude-chappe-portrait.jpg" alt="Gravura histórica de Claude Chappe" />
+                <figcaption><span>Claude Chappe</span><small>inventor · gravura de arquivo</small></figcaption>
+              </figure>
+              <p class="lead">No final do século XVIII, uma ordem do governo ainda levava dias para atravessar o território francês.</p>
+              <div class="journey-card">
+                <div class="journey-route" aria-hidden="true">
+                  <span>Paris</span><div class="route-line"><i></i><i></i><i></i><i></i><i></i></div><span>Lille</span>
+                </div>
+                <div class="journey-data">
+                  <div><strong>250 km</strong><span>de distância</span></div>
+                  <div><strong>dias</strong><span>com mensageiro</span></div>
+                  <div><strong>minutos</strong><span>com sinais em cadeia</span></div>
+                </div>
+              </div>
+              <p class="note">A ideia não era transportar a mensagem: era copiar a mesma forma, estação por estação.</p>
+            </div>
+          </div>
+          <span class="slide-number">02</span>
+        </article>
+
+        <article class="slide mechanism-slide" data-chapter="A máquina" aria-label="Como funcionava a máquina">
+          <div class="content-wrap mechanism-layout">
+            <div class="mechanism-copy">
+              <p class="eyebrow">II. A máquina</p>
+              <h2 class="display">Três peças.<br /><em>Centenas de sinais.</em></h2>
+              <p>O regulador central e os dois indicadores móveis formavam figuras visíveis a longa distância. Cordas e roldanas moviam tudo de dentro da torre.</p>
+              <div class="mechanism-legend">
+                <span><b>01</b> Regulador</span><span><b>02</b> Indicadores</span><span><b>03</b> Torre de observação</span>
+              </div>
+            </div>
+            <div class="diagram-frame" aria-label="Diagrama de um telégrafo óptico Chappe">
+              <div class="diagram-glow" aria-hidden="true"></div>
+              <img class="engraving-art" src="assets/chappe-engraving.png" alt="Gravura histórica de um telégrafo óptico Chappe" />
+              <svg class="diagram-semaphore" viewBox="0 0 500 500" role="img" aria-label="Regulador horizontal com dois indicadores diagonais">
+                <g class="tower-structure"><path d="M211 482 233 267h34l22 215M186 482h128M202 366h96M216 291h68" /><path d="M198 482 236 267M302 482 264 267" /></g>
+                <g class="semaphore-shape"><rect x="133" y="229" width="234" height="18" rx="8" /><circle cx="250" cy="238" r="15" /><g transform="rotate(-49 142 238)"><rect x="84" y="228" width="68" height="18" rx="8" /></g><g transform="rotate(49 358 238)"><rect x="348" y="228" width="68" height="18" rx="8" /></g></g>
+                <g class="diagram-label"><line x1="250" y1="214" x2="250" y2="115" /><text x="250" y="94">01 · REGULADOR</text><line x1="137" y1="198" x2="72" y2="137" /><text x="34" y="117">02 · INDICADOR</text><line x1="211" y1="350" x2="105" y2="382" /><text x="28" y="407">03 · TORRE</text></g>
+              </svg>
+              <p class="diagram-caption">O sistema usava posições discretas, não gestos livres.</p>
+            </div>
+          </div>
+          <span class="slide-number">03</span>
+        </article>
+
+        <article class="slide network-slide" data-chapter="A rede" aria-label="A primeira rede de telecomunicações">
+          <div class="network-archive" aria-hidden="true"><img src="assets/chappe-engraving.png" alt="" /></div>
+          <div class="network-top content-wrap">
+            <p class="eyebrow">III. A rede</p>
+            <h2 class="display">Uma mensagem<br />viajava por olhos.</h2>
+          </div>
+          <div class="network-map" aria-label="Esquema de estações entre Paris e Lille">
+            <div class="map-line" aria-hidden="true"></div>
+            <div class="map-station station-paris"><span class="station-dot"></span><strong>Paris</strong><small>origem</small></div>
+            <div class="map-station station-one"><span class="station-dot"></span><strong>1</strong><small>repetidor</small></div>
+            <div class="map-station station-two"><span class="station-dot"></span><strong>2</strong><small>repetidor</small></div>
+            <div class="map-station station-three"><span class="station-dot"></span><strong>3</strong><small>repetidor</small></div>
+            <div class="map-station station-lille"><span class="station-dot"></span><strong>Lille</strong><small>destino</small></div>
+          </div>
+          <div class="network-bottom content-wrap">
+            <p>O operador observava a torre anterior por uma luneta, reproduzia o sinal e esperava que a próxima estação o copiasse.</p>
+            <p class="fact"><strong>~25 km</strong> entre torres, em média</p>
+          </div>
+          <span class="slide-number">04</span>
+        </article>
+
+        <article class="slide code-slide" data-chapter="O código" aria-label="O vocabulário secreto">
+          <div class="content-wrap code-layout">
+            <div>
+              <p class="eyebrow">IV. O código</p>
+              <h2 class="display">A forma não era a palavra.<br /><em>Era o endereço dela.</em></h2>
+              <p class="code-intro">Cada combinação apontava para um vocabulário. Em vez de soletrar uma frase inteira, o sistema podia indicar páginas e entradas de um livro de códigos.</p>
+            </div>
+            <div class="codebook">
+              <div class="codebook-image"><img src="assets/claude-chappe-portrait.jpg" alt="" /></div>
+              <div class="codebook-head"><span>VOCABULÁRIO TELEGRÁFICO</span><span>1794</span></div>
+              <div class="codebook-row"><b>12 · 47</b><span>armée</span><i>ordem comum</i></div>
+              <div class="codebook-row"><b>08 · 12</b><span>victoire</span><i>mensagem codificada</i></div>
+              <div class="codebook-row"><b>— · —</b><span>visibilidade</span><i>sinal de serviço</i></div>
+              <div class="codebook-foot">O aparelho podia formar <strong>196 sinais úteis</strong> com as posições empregadas na prática.</div>
+            </div>
+          </div>
+          <span class="slide-number">05</span>
+        </article>
+
+      </section>
+
+        <article class="slide practice-slide" data-chapter="Na prática" aria-label="Convite para experimentar o telégrafo">
+          <div class="practice-card">
+            <p class="eyebrow">V. Na prática</p>
+            <h2 class="display">Agora, faça<br /><em>o sinal viajar.</em></h2>
+            <p>Teste o telégrafo de Chappe e transmita sua própria mensagem, símbolo por símbolo, como nas estações da linha Paris–Lille.</p>
+            <a class="practice-button" href="chappe.html">Abrir o telégrafo <span>↗</span></a>
+          </div>
+          <span class="slide-number">06</span>
+        </article>
+
+      <nav class="deck-nav" aria-label="Controles da apresentação">
+        <button class="nav-button" id="previous-button" type="button" aria-label="Cena anterior">←</button>
+        <div class="progress" id="progress" aria-label="Progresso da apresentação"></div>
+        <button class="nav-button nav-next" id="next-button" type="button" aria-label="Próxima cena">→</button>
+      </nav>
+      <p class="key-hint">Use <kbd>←</kbd> <kbd>→</kbd> para navegar</p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
