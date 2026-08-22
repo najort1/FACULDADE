@@ -1,4 +1,5 @@
 const slides = [...document.querySelectorAll('.slide')]
+const slidesContainer = document.querySelector('.slides')
 const chapterLabel = document.querySelector('#chapter-label')
 const previousButton = document.querySelector('#previous-button')
 const nextButton = document.querySelector('#next-button')
@@ -43,6 +44,30 @@ document.addEventListener('keydown', event => {
     event.preventDefault()
     setSlide(activeSlide - 1)
   }
+})
+
+let swipeStart = null
+const swipeThreshold = 48
+const interactiveSwipeTargets = 'button, a, input, select, textarea, label, [contenteditable="true"]'
+const isInteractiveSwipeTarget = target => target instanceof Element && target.closest(interactiveSwipeTargets)
+
+slidesContainer.addEventListener('pointerdown', event => {
+  swipeStart = null
+  if (!event.isPrimary || isInteractiveSwipeTarget(event.target)) return
+  swipeStart = { x: event.clientX, y: event.clientY }
+})
+
+slidesContainer.addEventListener('pointerup', event => {
+  if (!swipeStart || !event.isPrimary) return
+  const deltaX = event.clientX - swipeStart.x
+  const deltaY = event.clientY - swipeStart.y
+  swipeStart = null
+  if (Math.abs(deltaX) < swipeThreshold || Math.abs(deltaX) <= Math.abs(deltaY)) return
+  setSlide(activeSlide + (deltaX < 0 ? 1 : -1))
+})
+
+slidesContainer.addEventListener('pointercancel', () => {
+  swipeStart = null
 })
 
 let audioContext
