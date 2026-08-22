@@ -27,7 +27,8 @@
   }
   .back-link{
     position:fixed; z-index:4; top:max(1rem,env(safe-area-inset-top)); left:max(1rem,env(safe-area-inset-left));
-    display:inline-flex; align-items:center; gap:.45rem; min-height:2.25rem; padding:.48rem .7rem;
+    display:inline-flex; align-items:center; gap:.45rem; height:2.25rem; min-height:2.25rem; padding:.35rem .7rem;
+    box-sizing:border-box;
     border:1px solid var(--glass-line); border-radius:4px; color:var(--ivory); background:rgba(19,14,12,.62);
     backdrop-filter:blur(8px); text-decoration:none; font:500 .62rem "IBM Plex Mono",monospace;
     letter-spacing:.06em; text-transform:uppercase; text-shadow:0 1px 8px rgba(0,0,0,.75);
@@ -58,8 +59,8 @@
   .bar{
     position:fixed; left:50%; bottom:3.2vh; transform:translateX(-50%);
     display:flex; gap:.55rem; align-items:center; padding:.6rem .7rem;
-    background:var(--glass); border:1px solid var(--glass-line); border-radius:6px;
-    backdrop-filter:blur(10px); transition:opacity .6s ease;
+    background:rgba(19,14,12,.9); border:1px solid var(--glass-line); border-radius:6px;
+    backdrop-filter:none; transition:opacity .6s ease;
   }
   .bar.hidden{opacity:0; pointer-events:none}
   .bar input[type=text]{
@@ -68,20 +69,23 @@
     background:rgba(0,0,0,.28); border:1px solid var(--glass-line); border-radius:4px;
   }
   .bar input[type=text]::placeholder{color:rgba(243,235,224,.4)}
+  .bar-controls{display:flex; align-items:center; gap:.4rem}
   .bar button{
     font-family:"IBM Plex Mono",monospace; font-size:.74rem; letter-spacing:.08em;
-    padding:.55rem .95rem; cursor:pointer; border-radius:4px;
+    height:2.25rem; padding:.55rem .95rem; cursor:pointer; border-radius:4px;
+    box-sizing:border-box; line-height:1;
     border:1px solid var(--glass-line); background:rgba(0,0,0,.25); color:var(--ivory);
   }
   .bar button.primary{background:var(--ember); border-color:var(--ember); color:#28150d; font-weight:500}
   .bar button:hover{border-color:var(--ember)}
+  .bar #btnPrev,.bar #btnNext{width:auto; padding:.55rem .8rem}
   .bar .speed{display:flex; align-items:center; gap:.45rem;
     font-family:"IBM Plex Mono",monospace; font-size:.66rem; color:var(--ivory-dim)}
   .bar input[type=range]{width:6.5rem; accent-color:var(--ember)}
   button:focus-visible,input:focus-visible{outline:2px solid var(--ember); outline-offset:1px}
 
   aside{
-    position:fixed; top:0; right:0; bottom:0; width:min(26rem,92vw);
+    position:fixed; z-index:8; top:0; right:0; bottom:0; width:min(26rem,92vw);
     background:rgba(19,14,12,.93); border-left:1px solid var(--glass-line);
     backdrop-filter:blur(14px); padding:1.4rem 1.2rem; overflow-y:auto;
     transform:translateX(102%); transition:transform .45s cubic-bezier(.2,.8,.2,1);
@@ -112,7 +116,7 @@
       top:3.55rem; width:calc(100% - 1.25rem);
       gap:.05rem; padding:.45rem .55rem .65rem;
     }
-    .back-link{top:max(.7rem,env(safe-area-inset-top)); left:max(.75rem,env(safe-area-inset-left));}
+    .back-link{top:max(.7rem,env(safe-area-inset-top)); left:max(.75rem,env(safe-area-inset-left)); height:2.35rem; min-height:2.35rem;}
     .position-readout{
       padding:0 .35rem; font-size:.57rem; line-height:1.5; letter-spacing:.08em;
     }
@@ -127,12 +131,15 @@
     .bar.hidden{opacity:1; pointer-events:auto}
     .bar input[type=text]{grid-column:1 / span 2; width:100%; max-width:none; min-width:0; font-size:.95rem}
     .bar button{min-height:2.35rem; padding:.45rem .7rem}
+    .bar #btnPrev,.bar #btnNext{width:auto; padding:.45rem .7rem}
     .bar button.primary{grid-column:3; grid-row:1}
-    .bar #btnPrev{grid-column:1; grid-row:2}
-    .bar #btnNext{grid-column:2; grid-row:2}
-    .bar .speed{grid-column:3; grid-row:2; min-width:0; gap:.3rem; justify-content:flex-end}
+    .bar-controls{grid-column:1 / -1; grid-row:2; min-width:0; gap:.4rem}
+    .bar .speed{min-width:0; gap:.3rem; margin-left:auto; white-space:nowrap}
     .bar input[type=range]{width:min(27vw,6.5rem); min-width:0}
-    .bar #btnChart{grid-column:1 / -1; grid-row:3; width:100%}
+    .bar #btnChart{
+      grid-column:1 / -1; grid-row:3; width:100%; margin-top:.1rem;
+      border-color:transparent; border-top-color:var(--glass-line); border-radius:0; background:transparent;
+    }
 
     aside{width:min(100vw,26rem); padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
     .chart{grid-template-columns:repeat(4,minmax(0,1fr)); gap:.35rem}
@@ -163,9 +170,11 @@
   <input id="msg" type="text" value="CHAPPE" spellcheck="false"
          aria-label="Mensagem a transmitir" placeholder="Escreva a mensagem">
   <button class="primary" id="btnPlay">Transmitir</button>
-  <button id="btnPrev" aria-label="Sinal anterior">◀</button>
-  <button id="btnNext" aria-label="Próximo sinal">▶</button>
-  <label class="speed">ritmo <input id="speed" type="range" min="600" max="3000" value="1500" step="100" aria-label="Intervalo entre sinais"></label>
+  <div class="bar-controls">
+    <button id="btnPrev" aria-label="Sinal anterior">Anterior</button>
+    <button id="btnNext" aria-label="Próximo sinal">Próximo</button>
+    <label class="speed">ritmo <input id="speed" type="range" min="600" max="3000" value="1500" step="100" aria-label="Intervalo entre sinais"></label>
+  </div>
   <button id="btnChart">Carta de sinais</button>
 </div>
 
