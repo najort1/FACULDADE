@@ -25,6 +25,15 @@
     background:transparent; border:0; border-radius:0;
     backdrop-filter:none; text-shadow:0 1px 3px #130e0c,0 0 14px rgba(19,14,12,.95);
   }
+  .back-link{
+    position:fixed; z-index:4; top:max(1rem,env(safe-area-inset-top)); left:max(1rem,env(safe-area-inset-left));
+    display:inline-flex; align-items:center; gap:.45rem; min-height:2.25rem; padding:.48rem .7rem;
+    border:1px solid var(--glass-line); border-radius:4px; color:var(--ivory); background:rgba(19,14,12,.62);
+    backdrop-filter:blur(8px); text-decoration:none; font:500 .62rem "IBM Plex Mono",monospace;
+    letter-spacing:.06em; text-transform:uppercase; text-shadow:0 1px 8px rgba(0,0,0,.75);
+  }
+  .back-link span{font-size:1rem; line-height:1}
+  .back-link:hover{border-color:var(--ember); color:var(--ember)}
   .position-readout{
     width:100%; padding:0 .8rem; font-family:"IBM Plex Mono",monospace;
     font-size:.68rem; line-height:1.45; letter-spacing:.12em;
@@ -100,9 +109,10 @@
 
   @media (max-width:760px){
     .top-hud{
-      top:max(.7rem,env(safe-area-inset-top)); width:calc(100% - 1.25rem);
+      top:3.55rem; width:calc(100% - 1.25rem);
       gap:.05rem; padding:.45rem .55rem .65rem;
     }
+    .back-link{top:max(.7rem,env(safe-area-inset-top)); left:max(.75rem,env(safe-area-inset-left));}
     .position-readout{
       padding:0 .35rem; font-size:.57rem; line-height:1.5; letter-spacing:.08em;
     }
@@ -136,6 +146,10 @@
 </style>
 
 <canvas id="scene" aria-label="Estação do telégrafo de Chappe ao entardecer, com os braços na posição do sinal atual e torres repetidoras no horizonte"></canvas>
+
+<a class="back-link" href="index.html#pratica" aria-label="Voltar à apresentação">
+  <span aria-hidden="true">←</span> Apresentação
+</a>
 
 <div class="top-hud" aria-live="polite">
   <div class="position-readout" id="desc">aguardando sinal</div>

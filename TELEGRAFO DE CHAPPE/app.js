@@ -67,4 +67,6 @@ soundButton.addEventListener('click', () => {
 })
 
 
-setSlide(0)
+const hashTarget = location.hash ? document.querySelector(location.hash) : null
+const initialSlide = hashTarget ? slides.indexOf(hashTarget) : 0
+setSlide(initialSlide >= 0 ? initialSlide : 0)
